@@ -41,11 +41,90 @@ public class CBS {
                 System.out.println("Account Details :- \n");
                 System.out.println("Account Number: " + (size));
                 System.out.println("Account Name: " + accountName[size]);
-                System.out.println("Account Balance: " + accountBalance[size] + "Rs \n");
+                System.out.println("Account Balance: " + accountBalance[size] + "Tk \n");
                 
-                System.out.println("================================")
+                System.out.println("================================");
 
                 size = size + 1;
+            } else if (option == 2) {
+
+                System.out.println("\nChange Customer Name Menu");
+                System.out.print("\nEnter your Account Number: ");
+
+                int accountIndex;
+                String temp;
+
+                accountIndex = sc.nextInt();
+                sc.nextLine();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                    System.out.println("Terminating...");
+                } else {
+                    temp = accountName[accountIndex];
+                    System.out.print("Enter the new name: ");
+                    String name = sc.nextLine();
+                    accountName[accountIndex] = name;
+                    System.out.println("Name is successfully updated from " + temp + " to " + name + ". \n");
+                }
+			System.out.println("=================================");
+            } else if (option == 3) {
+
+                System.out.println("\nCheck Account Balance Menu");
+                System.out.print("\nEnter your Account Number: ");
+
+                int accountIndex;
+                accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                    System.out.println("Terminating...");
+                } else {
+                    System.out.println(
+                            accountName[accountIndex] + " your balance is " + accountBalance[accountIndex] + "Tk.");
+                }
+			System.out.println("=================================");
+            } else if (option == 4) {
+
+                System.out.println("\nUpdate Account Balance Menu ");
+                System.out.print("\nEnter your Account Number: ");
+
+                int accountIndex;
+                accountIndex = sc.nextInt();
+
+                if (accountIndex > size) {
+                    System.out.println("Account does not exist.");
+                    System.out.println("Terminating...");
+                } else {
+                    System.out.print("Enter the amount to be deposited: ");
+                    double amt = sc.nextDouble();
+
+                    accountBalance[accountIndex] += amt;
+                    System.out.println(accountName[accountIndex] + " your updated balance is : "
+                            + accountBalance[accountIndex] + " Tk. \n ");
+                }
+			System.out.println("=================================");
+            } else if (option == 5) {
+				System.out.println("Accounts registered\n");
+
+                for (int i = 100; i < size; i++) {
+                    System.out.println("Account Number: " + i + ", Name: " + accountName[i] + ", Balance: "
+                            + accountBalance[i] + "Tk. \n ");
+                }
+			System.out.println("=================================");
+            } else if (option == 6) {
+
+                System.out.println("Terminating...");
+				System.out.println("Developed & Managed by Nubaid Amin");
+				System.out.println("Built with Java.");
+                infiniteLoop=false;
+            } else {
+
+                System.out.println("\n Invalid input.");
+                System.out.println("Terminating...");
+				System.out.println("Developed & Managed by Nubaid Amin");
+				System.out.println("Built with Java.");
+                System.exit(0);
             }
         }
     }
